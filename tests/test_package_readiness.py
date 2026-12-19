@@ -22,6 +22,8 @@ def _source_package_files() -> set[str]:
         if path.is_file()
         and "__pycache__" not in path.parts
         and path.suffix not in {".pyc", ".pyo"}
+        and not path.name.startswith(".")
+        and path.name not in {"db.sqlite3", "local_settings.py"}
     }
 
 
@@ -99,7 +101,7 @@ def built_artifacts(
 
 def test_public_package_import_and_version() -> None:
     package = importlib.import_module("akcmsplugin_contact_form")
-    assert package.__version__ == "0.3"
+    assert package.__version__ == "0.4"
 
 
 def test_django_app_config_and_migration_import() -> None:
@@ -152,7 +154,7 @@ def test_built_metadata_and_license(built_artifacts) -> None:
 
     for metadata in metadata_documents:
         assert metadata["Name"] == "akcmsplugin-contact-form"
-        assert metadata["Version"] == "0.3"
+        assert metadata["Version"] == "0.4"
         assert metadata["Requires-Python"] == "<3.13,>=3.11"
         assert metadata["License-Expression"] == "MIT"
         assert metadata.get_all("License-File") == ["LICENSE"]
@@ -160,7 +162,7 @@ def test_built_metadata_and_license(built_artifacts) -> None:
             requirement.replace(" ", "")
             for requirement in metadata.get_all("Requires-Dist")
         }
-        assert "Django<5.2,>=5.1.3" in requirements
+        assert "Django<6.0,>=5.1.3" in requirements
         assert "django-cms<4.2,>=4.1.4" in requirements
         assert "build<2,>=1.2;extra==\"test\"" in requirements
         assert "packaging>=24.2;extra==\"test\"" in requirements

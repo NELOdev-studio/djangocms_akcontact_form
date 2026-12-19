@@ -1,12 +1,13 @@
 {% extends 'akcmsplugin_contact_form/field_basic.html' %}
+{% load i18n %}
 
 {% block field %}
         <input type="tel"
             {% include 'akcmsplugin_contact_form/id_and_name.html' %}
             class="form-control {{ instance.html_classes }}"
-            placeholder={% if instance.html_placeholder %}"{{ instance.html_placeholder }}"{% else %}"Phone number"{% endif %}
+            placeholder={% if instance.html_placeholder %}"{{ instance.html_placeholder }}"{% else %}"{% translate 'Phone number' %}"{% endif %}
             value="{{ instance.default_value }}"
             maxlength="{{ instance.phone_max_length }}"
-            {% if instance.pattern %}pattern="{{ instance.phone_pattern }}"
+            {% if instance.phone_pattern %}pattern="{{ instance.phone_pattern }}"
             {% endif %} {% if instance.required %}required{% endif %}>
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends 'akcmsplugin_contact_form/field_basic.html' %}
 
 {% block field %}
-    <input type="datetime"
+    <input type="datetime-local"
         {% include 'akcmsplugin_contact_form/id_and_name.html' %}
         class="form-control {{ instance.html_classes }}"
         placeholder="{{ instance.html_placeholder }}"

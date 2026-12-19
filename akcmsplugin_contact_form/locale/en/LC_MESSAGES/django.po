@@ -1,71 +1,80 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# English message catalog for akcmsplugin-contact-form.
+# The English strings are the source (msgid); msgstr stays empty by design.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: akcmsplugin-contact-form 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-19 19:13+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2026-12-19 12:00+0200\n"
+"PO-Revision-Date: 2026-12-19 12:00+0200\n"
+"Last-Translator: Andrei Krivoshei <andrei.krivoshei@gmail.com>\n"
+"Language-Team: English\n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:14
+#: akcmsplugin_contact_form/cms_plugins.py:13
 msgid "Contact Form"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:34
+#: akcmsplugin_contact_form/cms_plugins.py:33
 msgid "Thank you for your message."
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:35
+#: akcmsplugin_contact_form/cms_plugins.py:34
 msgid "We will get back to you soon."
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:96
+#: akcmsplugin_contact_form/cms_plugins.py:100
 msgid "Text Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:105
+#: akcmsplugin_contact_form/cms_plugins.py:109
 msgid "Email Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:114
+#: akcmsplugin_contact_form/cms_plugins.py:118
 msgid "Phone Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:123
+#: akcmsplugin_contact_form/cms_plugins.py:127
 msgid "Text Area Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:132
+#: akcmsplugin_contact_form/cms_plugins.py:136
 msgid "Checkbox Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:141
+#: akcmsplugin_contact_form/cms_plugins.py:145
 msgid "Radio Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:150
+#: akcmsplugin_contact_form/cms_plugins.py:154
 msgid "Date Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:159
+#: akcmsplugin_contact_form/cms_plugins.py:163
 msgid "Time Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:177
+#: akcmsplugin_contact_form/cms_plugins.py:172
+msgid "Date & Time Field"
+msgstr ""
+
+#: akcmsplugin_contact_form/cms_plugins.py:181
 msgid "Submit Field"
 msgstr ""
 
-#: luckykv/akcmsplugin_contact_form/templates/akcmsplugin_contact_form/submit_field.html:18
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/email_field.html:8
+msgid "Email"
+msgstr ""
+
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/phone_field.html:8
+msgid "Phone number"
+msgstr ""
+
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/submit_field.html:18
 msgid "Your request is not yet submitted!"
 msgstr ""

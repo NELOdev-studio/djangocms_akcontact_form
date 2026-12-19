@@ -1,17 +1,16 @@
-# SOME DESCRIPTIVE TITLE.
+# Russian message catalog for akcmsplugin-contact-form.
 # Copyright (C) 2025 Andrei Krivoshei
-# This file is distributed under the same license as the "akcmsplugin_contact_form" package.
-# Andrei Krivoshei <andrei.krivoshei@gmail.com>, 2025.
+# This file is distributed under the same license as the "akcmsplugin-contact-form" package.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: 0.3\n"
+"Project-Id-Version: akcmsplugin-contact-form 0.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-19 19:13+0200\n"
-"PO-Revision-Date: 2025-01-22 12:12+0200\n"
+"POT-Creation-Date: 2026-12-19 12:00+0200\n"
+"PO-Revision-Date: 2026-12-19 12:00+0200\n"
 "Last-Translator: Andrei Krivoshei <andrei.krivoshei@gmail.com>\n"
-"Language: Russian\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -19,54 +18,66 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:14
+#: akcmsplugin_contact_form/cms_plugins.py:13
 msgid "Contact Form"
 msgstr "Контактная форма"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:34
+#: akcmsplugin_contact_form/cms_plugins.py:33
 msgid "Thank you for your message."
 msgstr "Спасибо за ваше сообщение."
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:35
+#: akcmsplugin_contact_form/cms_plugins.py:34
 msgid "We will get back to you soon."
 msgstr "Мы скоро свяжемся с вами."
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:96
+#: akcmsplugin_contact_form/cms_plugins.py:100
 msgid "Text Field"
 msgstr "Текстовое поле"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:105
+#: akcmsplugin_contact_form/cms_plugins.py:109
 msgid "Email Field"
 msgstr "Поле электронной почты"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:114
+#: akcmsplugin_contact_form/cms_plugins.py:118
 msgid "Phone Field"
 msgstr "Поле телефона"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:123
+#: akcmsplugin_contact_form/cms_plugins.py:127
 msgid "Text Area Field"
 msgstr "Поле текстовой области"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:132
+#: akcmsplugin_contact_form/cms_plugins.py:136
 msgid "Checkbox Field"
 msgstr "Поле флажка"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:141
+#: akcmsplugin_contact_form/cms_plugins.py:145
 msgid "Radio Field"
-msgstr "Поле радио кнопки"
+msgstr "Поле радиокнопки"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:150
+#: akcmsplugin_contact_form/cms_plugins.py:154
 msgid "Date Field"
 msgstr "Поле даты"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:159
+#: akcmsplugin_contact_form/cms_plugins.py:163
 msgid "Time Field"
 msgstr "Поле времени"
 
-#: luckykv/akcmsplugin_contact_form/cms_plugins.py:177
+#: akcmsplugin_contact_form/cms_plugins.py:172
+msgid "Date & Time Field"
+msgstr "Поле даты и времени"
+
+#: akcmsplugin_contact_form/cms_plugins.py:181
 msgid "Submit Field"
 msgstr "Поле отправки"
 
-#: luckykv/akcmsplugin_contact_form/templates/akcmsplugin_contact_form/submit_field.html:18
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/email_field.html:8
+msgid "Email"
+msgstr "Электронная почта"
+
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/phone_field.html:8
+msgid "Phone number"
+msgstr "Номер телефона"
+
+#: akcmsplugin_contact_form/templates/akcmsplugin_contact_form/submit_field.html:18
 msgid "Your request is not yet submitted!"
-msgstr "Ваш запрос еще не отправлен!"
+msgstr "Ваш запрос ещё не отправлен!"

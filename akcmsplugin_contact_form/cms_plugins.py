@@ -1,6 +1,5 @@
 from cms.plugin_base import CMSPluginBase
 from cms.plugin_pool import plugin_pool
-from django.conf import settings
 from django.core.mail import EmailMessage
 from django.template.defaultfilters import slugify
 from django.utils.translation import gettext_lazy as _
@@ -34,60 +33,65 @@ class ContactFormCMSPlugin(CMSPluginBase):
         instance.success_message_title = _("Thank you for your message.")
         instance.success_message_body = _("We will get back to you soon.")
 
-        request = context["request"]
-        if request.method == "POST":
+        request = context.get("request")
+        if request is not None and request.method == "POST":
+            self._handle_submission(request, instance)
 
-            subject = "LuckyKV - " + " " + _(instance.topic)
-
-            message = subject + ":" + "\n\n"
-
-            visitor_email_field = [  # noqa: RUF015
-                inst for inst in instance.child_plugin_instances
-                if isinstance(inst, models.ContactFormEmailFieldCMS)
-            ][0]
-
-            visitor_email_key = slugify(visitor_email_field.label)
-            visitor_email = request.POST[visitor_email_key]
-
-            # print("Topic:", instance.topic)
-            # print("instance:", instance)
-            # print("email_field:", email_field)
-            # print("email_key:", email_key)
-            # print("request.POST:", email)
-
-            submit_field = [  # noqa: RUF015
-                inst for inst in instance.child_plugin_instances
-                if isinstance(inst, models.ContactFormSubmitFieldCMS)
-            ][0]
-            submit_key = slugify(submit_field.label)
-
-            for key in request.POST:
-                if key in ["csrfmiddlewaretoken", submit_key]:
-                    continue
-
-                message += f"{key.capitalize()}: {request.POST[key]}\n"
-
-            EmailMessage(
-                subject=subject,
-                body=message,
-                from_email=instance.email,
-                to=[instance.email],
-                # from_email=settings.SITE_FROM_FORM_EMAIL,
-                # to=[settings.SITE_FROM_FORM_EMAIL],
-                # reply_to=[instance.email],
-                bcc=[visitor_email],
-            ).send()
-
-            instance.is_success = True
-
-            # return HttpResponseRedirect("/thanks/")
-
-        context.update({
-            "placeholder": placeholder,
-            "instance": instance
-        })
+        context.update(
+            {
+                "placeholder": placeholder,
+                "instance": instance,
+            }
+        )
 
         return context
+
+    def _handle_submission(self, request, instance):
+        """Send the submitted form as an e-mail to the configured address."""
+        children = instance.child_plugin_instances or []
+
+        visitor_email_field = next(
+            (
+                inst
+                for inst in children
+                if isinstance(inst, models.ContactFormEmailFieldCMS)
+            ),
+            None,
+        )
+        if visitor_email_field is None:
+            return
+
+        visitor_email_key = slugify(visitor_email_field.label)
+        visitor_email = request.POST.get(visitor_email_key)
+        if not visitor_email:
+            return
+
+        submit_field = next(
+            (
+                inst
+                for inst in children
+                if isinstance(inst, models.ContactFormSubmitFieldCMS)
+            ),
+            None,
+        )
+        submit_key = slugify(submit_field.label) if submit_field else None
+
+        topic = instance.topic or ""
+        subject = f"LuckyKV - {topic}" if topic else "LuckyKV - Contact form"
+        message = subject + ":\n\n"
+        for key in request.POST:
+            if key in ["csrfmiddlewaretoken", submit_key]:
+                continue
+            message += f"{key.capitalize()}: {request.POST[key]}\n"
+
+        EmailMessage(
+            subject=subject,
+            body=message,
+            from_email=instance.email,
+            to=[instance.email],
+            bcc=[visitor_email],
+        ).send()
+        instance.is_success = True
 
 
 @plugin_pool.register_plugin
@@ -165,7 +169,7 @@ class ContactFormTimeFieldCMSPlugin(CMSPluginBase):
 @plugin_pool.register_plugin
 class ContactFormDateTimeFieldCMSPlugin(CMSPluginBase):
     model = models.ContactFormTextFieldCMS
-    name = "Date & Time Field"
+    name = _("Date & Time Field")
     render_template = "akcmsplugin_contact_form/datetime_field.html"
     require_parent = True
     parent_classes = ["ContactFormCMSPlugin"]

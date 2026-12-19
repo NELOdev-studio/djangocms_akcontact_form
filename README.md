@@ -51,7 +51,8 @@ specific model and email-flow changes.
 
 The upstream comparison and test evidence are documented in
 [docs/UPSTREAM_COMPATIBILITY.md](docs/UPSTREAM_COMPATIBILITY.md). The current
-fork declares support for Python 3.11-3.12, Django 5.1.x, and django CMS 4.1.x.
+fork declares support for Python 3.11-3.12, Django 5.1-5.2, and django CMS
+4.1.x.
 
 ## Repository Maintenance
 
