@@ -11,7 +11,8 @@ snapshots:
   branch, merge commit `a5ea1c255d75168f8871dd9b97dbd9e932fad15e`.
 - Current fork location after the 2026-09-02 transfer:
   `NELOdev-studio/djangocms_akcontact_form`, `master` at commit
-  `862d6975574eb7b48fb1798cf301f2fdb777dda8`.
+  `862d6975574eb7b48fb1798cf301f2fdb777dda8` (the default branch was renamed
+  from `master` to `main` on 2026-12-19).
 
 The upstream repository is archived and exposes only its `master` branch. The
 fork is active at the current organization location and keeps the upstream link

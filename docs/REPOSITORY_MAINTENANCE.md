@@ -1,11 +1,12 @@
 # Repository Maintenance
 
-## Current `master` State
+## Current `main` State
 
 As checked on 2026-09-02, the public repository
 `NELOdev-studio/djangocms_akcontact_form` has:
 
-- `master` as its default branch;
+- `main` as its default branch (renamed from `master` on 2026-12-19; the
+  branch-protection settings were carried over to `main`);
 - an active classic branch-protection rule;
 - no repository ruleset;
 - pull requests, merge commits, squash merges, and rebase merges enabled.
@@ -20,7 +21,7 @@ repository configuration fact, not a recommendation.
 
 ## Applied Protection Policy
 
-The current `master` protection uses these settings:
+The current `main` protection uses these settings:
 
 1. Require a pull request before merging.
 2. Require conversation resolution before merging.
@@ -38,9 +39,9 @@ stable CI workflow exists, required checks can be added deliberately.
 ## GitHub UI Procedure
 
 Open the repository on GitHub and select **Settings**, **Branches**, and **Add
-branch protection rule**. Enter `master`, select the rules above, and save the
+branch protection rule**. Enter `main`, select the rules above, and save the
 rule. The equivalent newer interface is **Settings**, **Rules**, **Rulesets**,
-then a branch ruleset targeting `master`.
+then a branch ruleset targeting `main`.
 
 ## Automation Boundary
 
