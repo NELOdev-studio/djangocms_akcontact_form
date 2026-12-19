@@ -42,7 +42,7 @@ maintain that configuration itself.
 The forked package changes are intentional and application-facing:
 
 - The package and Django app namespace are `akcmsplugin_contact_form`.
-- `pyproject.toml` declares Python `>=3.11,<3.13`, Django `>=5.1.3,<5.2`, and
+- `pyproject.toml` declares Python `>=3.11,<3.13`, Django `>=5.1.3,<6.0`, and
   django CMS `>=4.1.4,<4.2`.
 - The package metadata includes templates and translation files and uses a
   modern build configuration.
@@ -60,6 +60,11 @@ declared Django 5.1.x and django CMS 4.1.x compatibility line was installed;
 the focused package suite reported `4 passed`, including wheel and source
 distribution checks, metadata, license preservation, app configuration, and
 migration import. `pip check` also passed.
+
+Django 5.2 compatibility was verified on 2026-12-19 with Django 5.2.20 and
+django CMS 4.1.11: `manage.py check`, `manage.py migrate`, plugin registration
+and the contact-form e-mail flow all pass without code changes, so the
+supported line was widened to `Django>=5.1.3,<6.0` (version 0.4).
 
 These results support the declared version range and the tested package
 snapshot. They do not replace application-level regression tests or imply
